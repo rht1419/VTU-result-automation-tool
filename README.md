@@ -8,10 +8,10 @@ An automated system for fetching results from VTU (Visvesvaraya Technological Un
 
 # Steps to follow to install in your system:
 1. Download & Extract: Unzip the file
-2. Run Setup: Double-click setup_wizard.bat
-3. Follow Prompts: They'll be asked for permission before each dependency installation
-4. Launch App: Use the desktop shortcut or double-click launch_app.bat
-5. Access Web Interface: Open browser to http://localhost:5000
+2. Run Setup: Double-click `RUN_ME.bat`
+3. Wait for Setup: It will automatically verify Python, build your environment, and install Playwright.
+4. Launch App: The app will start immediately and open in your browser at http://localhost:5000.
+5. Future Use: Simply double-click the `VTU Results Automation` shortcut it creates on your Desktop!
 
 ## Features
 
@@ -24,9 +24,8 @@ An automated system for fetching results from VTU (Visvesvaraya Technological Un
 
 ## Project layout
 
-- `vtu_ultra_fast_web_interface.py` — Flask + Socket.IO web server (uses ultra‑fast automation)
+- `vtu-automated-results.py` — Flask + Socket.IO web server (uses ultra‑fast automation)
 - `latest_vtu_automation_ultra_fast.py` — Ultra‑fast automation core (used by the UI)
-- `latest_vtu_automation_2.py` — Safer/slower variant (handy for CLI/debug)
 - `captcha_model_recognizer.py` — Loads the trained model and recognizes CAPTCHA images
 - `train_captcha_19k.py` — Training script for the CAPTCHA model
 - `templates/` — Web UI HTML files
@@ -46,27 +45,11 @@ All dependencies are listed in `requirements.txt`. Key ones:
 
 ## Setup
 
-1) Create and activate a virtual environment
-
-```bash
-python -m venv vtu_automation_env
-# Windows
-vtu_automation_env\Scripts\activate
-# macOS/Linux
-source vtu_automation_env/bin/activate
-```
-
-2) Install Python dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-3) Install Playwright browser runtime (Chromium)
-
-```bash
-playwright install chromium
-```
+The entire setup has been automated to require zero technical knowledge. Simply:
+1. Double-click **`RUN_ME.bat`**.
+2. Wait for it to create the Python virtual environment and install ALL dependencies.
+3. It will automatically download the Playwright Chromium browser.
+4. It will create convenient Desktop shortcuts for easy access to the app, PDFs, and Excel results.
 
 4) Ensure the CAPTCHA model exists
 
@@ -76,7 +59,7 @@ playwright install chromium
 ## Running the web interface
 
 ```bash
-python vtu_ultra_fast_web_interface.py
+python vtu-automated-results.py
 ```
 
 Then open `http://localhost:5000`.
@@ -109,8 +92,6 @@ You can also run the core scripts directly for testing:
 # Ultra-fast test (uses hardcoded sample in script)
 python latest_vtu_automation_ultra_fast.py
 
-# Safer/slower variant
-python latest_vtu_automation_2.py
 ```
 
 ## Troubleshooting
@@ -132,7 +113,7 @@ python latest_vtu_automation_2.py
 
 ## Notes on performance
 
-The ultra‑fast mode uses aggressive Chromium flags and tight timeouts. If your network or the VTU site is slow/unstable, consider the standard script (`latest_vtu_automation_2.py`) which uses more conservative settings.
+The ultra‑fast mode uses aggressive Chromium flags and tight timeouts (2.5 seconds). If your network or the VTU site is particularly slow, you can edit `latest_vtu_automation_ultra_fast.py` and increase the `self.result_timeout = 2500` value to `5000` (5 seconds).
 
 ## License
 

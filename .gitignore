@@ -145,11 +145,14 @@ Thumbs.db
 # Temporary CAPTCHA images
 captchas/
 
-# PDF results (optional - can be included if needed)
-# pdf_results/
+# PDF and Excel results
+pdf_results/
+excel_results/
 
 # JSON summary files
 results/
 
-# Environment files
+# Environment and Setup files
 .env
+.setup_complete
+vtu_env/
