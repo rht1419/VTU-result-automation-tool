@@ -49,7 +49,6 @@ class VTUAutomationUltraFast:
             '--disable-gpu',
             '--disable-extensions',
             '--disable-plugins',
-            '--disable-images',  # Skip images for faster loading
             '--disable-background-networking',
             '--disable-background-timer-throttling',
             '--disable-backgrounding-occluded-windows',

@@ -14,26 +14,17 @@ from typing import Optional
 
 def get_project_paths():
     """
-    Get the correct project paths regardless of where the script is running from.
+    Get the correct project paths securely and accurately.
     """
-    # Get the current file's directory
-    current_dir = os.path.dirname(os.path.abspath(__file__))
-    
-    # Go up to find the project root (should be the parent of vtu automate 2)
-    project_root = os.path.dirname(current_dir)
-    
-    # Verify we have the right directory by checking for key files
-    if not os.path.exists(os.path.join(project_root, "data_19k")):
-        # Try going up one more level
-        project_root = os.path.dirname(project_root)
-    
-    # If still not found, use current directory
-    if not os.path.exists(os.path.join(project_root, "data_19k")):
-        project_root = os.path.dirname(os.path.abspath(__file__))
+    # This script lives exactly inside the project root
+    project_root = os.path.dirname(os.path.abspath(__file__))
     
     model_path = os.path.join(project_root, "runs", "exp_19k", "best_epoch_134_fullacc_0.9951.pth")
     train_labels_path = os.path.join(project_root, "data_19k", "train_labels.txt")
     
+    if not os.path.exists(train_labels_path) or not os.path.exists(os.path.join(project_root, "runs")):
+        print(f"⚠️ Warning: Critical folders (runs/ or data_19k/) missing in project root: {project_root}")
+        
     return project_root, model_path, train_labels_path
 
 # Get paths
